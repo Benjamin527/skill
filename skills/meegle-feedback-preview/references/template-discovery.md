@@ -4,6 +4,7 @@ Reuse the matching template below or the user-provided template. Use these read-
 
 ```bash
 meegle auth status --format json
+meegle user me --format json
 meegle project search --project-key '观测云产品使用管理' --format json
 meegle workitem meta-types --project-key "$PROJECT_KEY" --format json
 meegle workitem meta-fields --project-key "$PROJECT_KEY" \
@@ -19,6 +20,10 @@ meegle workitem meta-create-fields --project-key "$PROJECT_KEY" \
 ```
 
 Check pagination when listing metadata. Discover other relevant fields through `meta-fields` rather than guessing keys. Read the general `meegle` skill for command schemas and field serialization.
+
+## Current login identity (verified 2026-12-03)
+
+After the auth guard succeeds, `meegle user me --format json` returns top-level `user_key`, `name_cn`, `name_en`, and `email`. Resolve these at runtime; do not copy a verification response into the skill as a default identity. Use the current login as the default `客户支持` only for new items without an explicitly specified owner; follow the identity and preview rules in `SKILL.md`.
 
 ## Verified CLI behavior (2026-10-10)
 

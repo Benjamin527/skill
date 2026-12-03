@@ -43,19 +43,24 @@ Read [references/template-discovery.md](references/template-discovery.md) for sa
 - A reply such as `确认` or `可以提交` does not resolve a blank value, multiple alternatives, or an unmentioned group. If either is unresolved, ask only for the missing choice and retain the completed draft.
 - For P0/P1, follow current template guidance and collect any required reason, impact, and urgency. Do not infer high priority solely from emphatic wording.
 
-## Default Role Assignment
+## Current User and Default Role Assignment
 
-When creating a new feedback item and the user does not specify `客户支持`, default it to:
+Resolve the current Meegle login for each feedback task after passing the `meegle` auth guard:
 
-- Name: `王雨轩`
-- User key: `7485747375298904065`
-- Email: `wangyuxuan@guance.com`
-- Role: `客户支持` / `role_customersuccess`
+```bash
+meegle user me --format json
+```
 
-Show this default in the preview. If creation requires role owners, include it through `role_owners` in the create fields:
+- Read `user_key`, `name_cn` / `name_en`, and `email` from the live response. Use this authenticated identity for the submitter shown in the preview; do not infer it from the OS username, installation path, Git identity, or a previous task. Do not save a resolved person's identity as a reusable skill default.
+- For a new item, when the user has not specified `客户支持`, use the current login's `user_key` as its default owner. Resolve the role key from live `meta-roles` (`role_customersuccess` was previously verified). Show the resolved name and user key in the preview, labeled `默认：当前 Meegle 登录用户`.
+- If the user explicitly specifies `客户支持`, resolve that person through `meegle user search` and use that value instead. This role assignment does not change the authenticated submitter. When updating an existing item, preserve its role owner unless the user requests a change.
+- If the current identity cannot be resolved, retain the draft and resolve the login issue; never fall back to a named person or submit an unresolved owner. Reuse the verified identity within the task, but after a login/account change resolve it again and refresh the preview before approval and submission.
+- Let Meegle record the system creator from the authenticated request; do not write a creator field to impersonate the role owner.
+
+For creation, serialize the resolved role and owner into `role_owners`. The identifiers below are placeholders to replace with live values, not literal payload values:
 
 ```json
-{"field_key":"role_owners","field_value":"[{\"role\":\"role_customersuccess\",\"owners\":[\"7485747375298904065\"]}]"}
+{"field_key":"role_owners","field_value":"[{\"role\":\"<CUSTOMER_SUPPORT_ROLE_KEY>\",\"owners\":[\"<RESOLVED_SUPPORT_USER_KEY>\"]}]"}
 ```
 
 ## Rich-Text Image Rule
@@ -103,7 +108,7 @@ Before asking for approval, show:
 - Work item type, selected feedback template label and ID, and the source of the reused body (user-provided or local reference).
 - Customer name and resolved customer ID.
 - Title.
-- Required role assignments such as `客户支持`.
+- Current authenticated submitter, and required role assignments such as `客户支持`, including resolved names/user keys and whether the owner was user-specified or defaulted to the current login.
 - Priority and receiving group: exact labels, resolved field/option IDs, whether user-confirmed or awaiting confirmation, and any required high-priority reason.
 - Other field values with labels and option IDs when useful; distinguish user values, proposed values, and permitted defaults.
 - Full description and any separate body fields, preserving the selected template, including image placeholders or embedded Markdown lines.
