@@ -9,7 +9,7 @@ Use this with the `meegle` skill. It captures the user's preferred workflow for 
 
 ## Non-Negotiable Flow
 
-1. Gather fields and attachments locally: customer, feedback type/template, title, description, app type, functional module, priority, receiving group (`承接小组`), high-priority reason when applicable, trace/link IDs, screenshots, videos, logs. Mark missing facts as pending; do not assign a default priority. For an unspecified receiving group, first judge the appropriate group from current routing guidance and the issue's functional module, then propose it for user confirmation.
+1. Gather fields and attachments locally: customer, feedback type/template, title, description, app type, functional module, priority, receiving group (`承接小组`), high-priority reason when applicable, trace/link IDs, screenshots, videos, logs. Mark missing facts as pending; do not assign a default priority. Apply the standing deployment routing authorization below first; otherwise, for an unspecified receiving group, judge the appropriate group from current routing guidance and the issue's functional module, then propose it for user confirmation.
 2. Resolve live metadata with `meegle` before drafting: project, work item type, enabled template option, customer work item ID, required roles, and field option IDs. Reuse the user-provided or saved local template body as described below; use CLI metadata to validate writable fields and option IDs. A template ID alone is not its body.
 3. Upload screenshots as rich-text images with resource type `16`; use resource type `15` only for normal attachment files such as videos, logs, or archives.
 4. Fill the selected template's sections with the user's evidence and inline rich-text screenshots. Include any separate rich-text fields required by that template; do not collapse them into `description`.
@@ -31,7 +31,9 @@ Read [references/template-discovery.md](references/template-discovery.md) for sa
 
 ## Priority and Receiving Group Confirmation
 
-`优先级` and `承接小组` require user confirmation even if the UI preselects values, the API does not mark them required, or a similar past feedback used them.
+`优先级` and `承接小组` require user confirmation even if the UI preselects values, the API does not mark them required, or a similar past feedback used them. The standing authorization below counts as receiving-group confirmation for deployment issues.
+
+- **Standing user authorization (2026-11-27): `部署问题` feedback always binds to `SRE 组` (also called `SRE小组`).** Resolve the currently enabled SRE option from live metadata; the verified field/option was `field_8f323e=crv4bsnf9`. Show SRE in the preview as confirmed by standing preference and do not ask for receiving-group confirmation again. This rule applies to deployment-issue feedback, does not automatically change an existing feedback template, and does not set a default priority. A later explicit user instruction takes precedence. If SRE is unavailable, report the metadata mismatch rather than substituting another group.
 
 - Fetch their current field keys, enabled options, and help text. `承接小组` is its own routing field, not `功能模块`, `客户支持`, or a role owner.
 - For an unspecified receiving group, independently judge the best match using the issue's functional module and current group responsibilities. Put one concrete recommendation and a short reason in the completed preview, then ask the user to confirm it. Do not ask an open-ended “which group?” question when the metadata supports a clear choice. For example, when current guidance assigns 故障中心 to 平台能力组: `承接小组建议平台能力组（负责故障中心），请确认。` The recommendation remains pending until accepted.
@@ -107,4 +109,4 @@ Before asking for approval, show:
 - Full description and any separate body fields, preserving the selected template, including image placeholders or embedded Markdown lines.
 - Files that will be uploaded and whether they are rich-text images or normal attachments.
 
-If required information is missing, label the preview incomplete and collect it before submission. The documented customer-support role default is permitted; it does not authorize defaults for priority or receiving group. Never use `--ignore-required` to bypass required facts, or confirmation of those two fields.
+If required information is missing, label the preview incomplete and collect it before submission. The documented customer-support role default and standing deployment-to-SRE authorization are permitted; neither authorizes a default priority or a receiving-group default outside deployment issues. Never use `--ignore-required` to bypass required facts, or confirmation of those two fields.
