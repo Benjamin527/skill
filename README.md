@@ -1,6 +1,6 @@
 # skill
 
-个人 Codex skills：观测云最佳实践写作、飞书项目反馈预览、客户服务记录提交与客户问题摘要。
+个人 Codex skills：观测云最佳实践写作、飞书项目反馈预览、客户服务记录提交、客户问题摘要与观测云 HTML 教程。
 
 | Skill | 用途 |
 | --- | --- |
@@ -9,6 +9,7 @@
 | [meegle-feedback-preview](skills/meegle-feedback-preview/SKILL.md) | 飞书项目反馈预览与提交 |
 | [guance-service-record-submit](skills/guance-service-record-submit/SKILL.md) | 内置客户问题与结论总结规则，读取客户配置并以当前飞书用户提交服务记录 |
 | [summarize-customer-issue](skills/summarize-customer-issue/SKILL.md) | 独立使用的一句话客户问题摘要工具；不是服务记录技能的依赖 |
+| [guance-html-tutorial](skills/guance-html-tutorial/SKILL.md) | 观测云离线单文件 HTML 教程，含交互工具参考、图片打包及质检脚本 |
 
 ## 知识贡献接入
 
