@@ -101,6 +101,12 @@ Keep observations, expected behavior, and unverified hypotheses distinct. Mark m
 
 Do not put initial evidence screenshots in `comment add`. Comments are only for later discussion, mentions, or follow-up notes after the work item exists.
 
+## Source code evidence
+
+When a new or updated feedback item involves source code, include a “源码定位” subsection in the relevant template section. Verify the source against the version or commit examined. Cite the package, relative file path and line range for each short, language-tagged code block. Explain the triggering conditions and how the calls lead to the observed behavior. Distinguish the tested version from the customer's version if different or unknown.
+
+Omit secrets and unrelated code. If the source cannot be verified, state the gap and avoid invented snippets or line numbers. Include the snippets in the approval preview and check them against the saved body after submission.
+
 ## Preview Checklist
 
 Before asking for approval, show:
